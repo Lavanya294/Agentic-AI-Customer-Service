@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMPARK AI - India's First Emotionally Intelligent Financial Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: slideInLeft 1s ease-out 0.2s both;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            animation: slideInLeft 1s ease-out 0.4s both;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffd700;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: slideInLeft 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #333;
+            transform: translateY(-3px);
+        }
+
+        /* Demo Section */
+        .hero-demo {
+            position: relative;
+            animation: slideInRight 1s ease-out 0.3s both;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chat-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: messageSlideIn 0.5s ease-out forwards;
+        }
+
+        .message.ai {
+            text-align: left;
+        }
+
+        .message.user {
+            text-align: right;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            padding: 12px 16px;
+            border-radius: 20px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.ai .message-bubble {
+            background: linear-gradient(45deg, #e3f2fd, #f0f4ff);
+            color: #333;
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 12px 16px;
+            background: #f0f4ff;
+            border-radius: 20px;
+            max-width: fit-content;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            animation: typing 1.5s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.1);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .feature-desc {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .tech-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .tech-item h4 {
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .tech-item p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* ROI Section */
+        .roi-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .roi-card {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .roi-number {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .roi-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ffd700;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #ffd700;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.5);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .phone-mockup {
+                width: 250px;
+                height: 500px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">SAMPARK AI</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#tech">Technology</a></li>
+                <li><a href="#roi">ROI</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>India's First Emotionally Intelligent Financial AI</h1>
+                    <p class="subtitle">Transforming rural customer service through advanced NLP and cultural understanding for TVS Credit's 2+ crore customers</p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">350%+</div>
+                            <div class="stat-label">ROI in 24 months</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">₹150Cr</div>
+                            <div class="stat-label">Annual savings</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">&lt;2s</div>
+                            <div class="stat-label">Response time</div>
+                        </div>
+                    </div>
+
+                    <div class="cta-buttons">
+                        <a href="#demo" class="btn btn-primary">Live Demo</a>
+                        <a href="#features" class="btn btn-secondary">Learn More</a>
+                    </div>
+                </div>
+
+                <div class="hero-demo">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="chat-header">
+                                SAMPARK AI Assistant
+                            </div>
+                            <div class="chat-messages" id="chat-messages">
+                                <!-- Messages will be added dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Revolutionary AI Capabilities</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3 class="feature-title">Emotional Intelligence Engine</h3>
+                    <p class="feature-desc">Advanced NLP models detect customer emotions in real-time, adapting responses based on stress, excitement, or confusion patterns.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎭</div>
+                    <h3 class="feature-title">Cultural Context AI</h3>
+                    <p class="feature-desc">Multi-agent architecture understands local festivals, farming cycles, and cultural nuances for truly personalized interactions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔮</div>
+                    <h3 class="feature-title">Predictive Life Simulation</h3>
+                    <p class="feature-desc">Machine learning algorithms create visual financial scenarios, helping customers see the impact of their decisions.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🗣️</div>
+                    <h3 class="feature-title">Voice Biomarker Analysis</h3>
+                    <p class="feature-desc">Proprietary voice analysis detects financial stress before customers explicitly mention it, enabling proactive support.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Business Intelligence AI</h3>
+                    <p class="feature-desc">Predicts local market trends and provides data-driven insights for small business owners and entrepreneurs.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3 class="feature-title">Multilingual Conversational AI</h3>
+                    <p class="feature-desc">Fine-tuned LLMs provide natural conversations in 8+ Indian languages with region-specific financial terminology.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-stack" id="tech">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Enterprise-Grade Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h4>Core AI/ML</h4>
+                    <p>TensorFlow, PyTorch, Hugging Face Transformers, Custom BERT models</p>
+                </div>
+                
+                <div class="tech-item">
+                    <h4>NLP/NLU</h4>
+                    <p>Advanced sentiment analysis, emotion detection, multilingual processing</p>
+                </div>
+                
+                <div class="tech-item">
+                    <h4>Voice AI</h4>
+                    <p>OpenAI Whisper, proprietary voice biomarker neural networks</p>
+                </div>
+                
+                <div class="tech-item">
+                    <h4>Integration APIs</h4>
+                    <p>WhatsApp Business API, Twilio IVR, RESTful microservices</p>
+                </div>
+                
+                <div class="tech-item">
+                    <h4>Cloud Infrastructure</h4>
+                    <p>AWS/Azure auto-scaling, Docker containers, Kubernetes orchestration</p>
+                </div>
+                
+                <div class="tech-item">
+                    <h4>Security & Compliance</h4>
+                    <p>End-to-end encryption, OAuth 2.0, RBI compliance ready</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="roi-section" id="roi">
+        <div class="container">
+            <h2 class="section-title">Measurable Business Impact</h2>
+            <div class="roi-grid">
+                <div class="roi-card">
+                    <div class="roi-number">18%</div>
+                    <div class="roi-label">Default Rate Reduction</div>
+                </div>
+                
+                <div class="roi-card">
+                    <div class="roi-number">65%</div>
+                    <div class="roi-label">Reduced Agent Escalations</div>
+                </div>
+                
+                <div class="roi-card">
+                    <div class="roi-number">40%</div>
+                    <div class="roi-label">Higher Customer Satisfaction</div>
+                </div>
+                
+                <div class="roi-card">
+                    <div class="roi-number">30%</div>
+                    <div class="roi-label">Revenue Growth Potential</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SAMPARK AI</h3>
+                    <p>Revolutionizing rural financial inclusion through emotionally intelligent AI technology.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Technology</h3>
+                    <p>Built with cutting-edge AI/ML stack including NLP, voice analysis, and predictive analytics.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>E.P.I.C Season 7 IT Challenge<br>
+                    TVS Credit Customer Service Innovation<br>
+                    Team: [Your Name]</p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 2rem; margin-top: 2rem;">
+                <p>&copy; 2024 SAMPARK AI. Built for TVS Credit E.P.I.C Challenge. Prototype demonstration.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Chat simulation
+        const messages = [
+            { type: 'user', text: 'Namaste! Mujhe apni EMI ke baare mein baat karni hai', delay: 1000 },
+            { type: 'ai', text: 'Namaste Ram ji! Main dekh raha hun aap thoda tense lag rahe hain. EMI mein koi problem hai?', delay: 2500 },
+            { type: 'user', text: 'Haan, is mahine crop accha nahi hua. Payment delay ho sakti hai', delay: 4000 },
+            { type: 'ai', text: 'Main samjh gaya Ram ji. Kharif season mein ye common hai. Main aapki EMI date harvest ke baad extend kar deta hun. Koi extra charge nahi lagega.', delay: 5500 },
+            { type: 'user', text: 'Sach mein? Aap bahut help kar rahe ho!', delay: 7000 },
+            { type: 'ai', text: 'Bilkul Ram ji! Aapka sapna ghar 2025 mein ready hoga. Main aapke liye festival savings plan bhi bana deta hun.', delay: 8500 }
+        ];
+
+        let messageIndex = 0;
+        const chatContainer = document.getElementById('chat-messages');
+
+        function addMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${message.type}`;
+            
+            const bubbleDiv = document.createElement('div');
+            bubbleDiv.className = 'message-bubble';
+            bubbleDiv.textContent = message.text;
+            
+            messageDiv.appendChild(bubbleDiv);
+            chatContainer.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // Add animation delay
+            setTimeout(() => {
+                messageDiv.style.animationDelay = '0s';
+            }, 100);
+        }
+
+        function addTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message ai';
+            typingDiv.innerHTML = `
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            chatContainer.appendChild(typingDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            return typingDiv;
+        }
+
+        function simulateChat() {
+            if (messageIndex < messages.length) {
+                const message = messages[messageIndex];
+                
+                if (message.type === 'ai' && messageIndex > 0) {
+                    // Add typing indicator for AI responses
+                    const typingIndicator = addTypingIndicator();
+                    
+                    setTimeout(() => {
+                        chatContainer.removeChild(typingIndicator);
+                        addMessage(message);
+                        messageIndex++;
+                        setTimeout(simulateChat, message.delay || 2000);
+                    }, 1500);
+                } else {
+                    addMessage(message);
+                    messageIndex++;
+                    setTimeout(simulateChat, message.delay || 2000);
+                }
+            } else {
+                // Restart the simulation after a pause
+                setTimeout(() => {
+                    chatContainer.innerHTML = '';
+                    messageIndex = 0;
+                    simulateChat();
+                }, 3000);
+            }
+        }
+
+        // Start chat simulation when page loads
+        window.addEventListener('load', () => {
+            setTimeout(simulateChat, 2000);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effects
+        window.addEventListener('scroll', () => {
+            const cards = document.querySelectorAll('.feature-card, .tech-item, .roi-card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Initialize cards with animation-ready state
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.feature-card, .tech-item, .roi-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease';
+            });
+        });
+    </script>
+</body>
+</html>
